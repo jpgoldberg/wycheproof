@@ -52,14 +52,7 @@
     "JsonWebEncryptionTestVector": {
       "type": "object",
       "properties": {
-        "tcId": {
-          "type": "integer",
-          "description": "Identifier of the test case"
-        },
-        "comment": {
-          "type": "string",
-          "description": "A brief description of the test case"
-        },
+        "allOf": {"$ref": "tests-common.json#/definitions/TestVector/properties" },
         "jwe": {
           "type": "string",
           "description": "The JSON Web Encryption in compact form"
@@ -72,22 +65,6 @@
         "enc": {
           "type": "string",
           "description": "the content encryption algorithm"
-        },
-        "result": {
-          "type": "string",
-          "description": "Test result",
-          "enum": [
-            "valid",
-            "invalid",
-            "acceptable"
-          ]
-        },
-        "flags": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "A list of flags"
         }
       },
       "additionalProperties": false
